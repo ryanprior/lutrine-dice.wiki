@@ -1,0 +1,109 @@
+#+TODO: NEXT TODO SHIP(!) | DONE
+
+* Server
+** Persist data in database
+*** DONE Store rooms
+CLOSED: [2021-08-04 Wed 01:27]
+*** DONE Store room invite keys
+CLOSED: [2021-08-04 Wed 01:27]
+*** DONE Store message histories for rooms
+CLOSED: [2021-08-04 Wed 01:27]
+** Limits
+*** TODO message rate per room
+*** TODO message length
+*** TODO number of dice rolled
+easter egg: roll too many dice and you get a nice "infinity" result
+*** NEXT connections per room
+** Logic enhancement
+*** DONE multi-tenancy: route messages to different rooms
+CLOSED: [2021-08-04 Wed 01:28]
+** Dice enhancement
+*** DONE roll with dis/advantage
+CLOSED: [2021-11-26 Fri 19:15]
+- State "SHIP"       from "TODO"       [2021-11-26 Fri 19:15]
+drop high or low rolls
+*** TODO multiply or divide roll result (eg 2d6*100, 3d8/2)
+** APIs:
+*** DONE create room
+CLOSED: [2021-11-08 Mon 23:21]
+*** DONE get room history
+CLOSED: <2021-11-26 Fri>
+  should take a message ID of the last seen message & send just missing data
+*** DONE create room invite key
+*** NEXT delete room invite key
+*** NEXT lockout room
+deletes all invite keys for the room
+*** NEXT kick user
+this also needs to uninvite them and delete the room invite key they used
+*** NEXT request rolls from players
+** DONE Production deployment
+*** DONE Serve client files from static build
+CLOSED: [2021-11-20 Sat 12:36]
+- State "SHIP"       from "TODO"       [2021-11-20 Sat 12:36]
+*** DONE Production server build
+*** DONE Deploy alpha staging server
+  Ideas:
+  + Dokku on Digital Ocean droplet
+  + fly.io
+*** DONE durable storage for staging server
+*** DONE set up domain for staging server
+* Client
+** DONE Routing
+CLOSED: [2021-08-04 Wed 01:27]
+** Load data
+*** DONE Load missing room data
+CLOSED: [2021-11-14 Sun 19:24]
+- State "SHIP"       from "TODO"       [2021-11-13 Sat 18:36]
+*** TODO connected players in this room
+** Persist data locally
+*** DONE known rooms & their keys
+CLOSED: [2021-11-14 Sun 19:24]
+- State "SHIP"       from "TODO"       [2021-11-13 Sat 18:37]
+*** DONE room message histories
+CLOSED: [2021-11-14 Sun 19:24]
+- State "SHIP"       from "TODO"       [2021-11-13 Sat 18:37]
+*** DONE characters
+CLOSED: [2021-11-14 Sun 19:24]
+- State "SHIP"       from "TODO"       [2021-11-13 Sat 18:37]
+*** TODO per-room character selection
+*** TODO account info
+** Interface upgrades
+*** DONE show graphical dice on latest roll
+*** TODO "[Enter] to send" text by chat input
+*** DONE show adjusted dice rolls (dis/advantage etc)
+*** DONE nice character editor/selector box
+*** TODO SVG icons in character editor replace Unicode glyphs
+*** DONE link to generate player invite
+*** TODO "Party" info box
+**** TODO show connected players
+**** TODO for the leader, invite & kick controls
+*** TODO pixel monster avatars
+*** DONE character name on top of message
+*** DONE coalesce sequential messages
+*** TODO intro / add character name
+**** TODO prompts user for an initial character name
+**** TODO offers optional tutorial
+*** NEXT request roll(s) from the room
+*** NEXT respond to request for roll
+*** NEXT update roll (add dis/advantage or bless die, update modifier)
+*** NEXT view roll update history
+** Pages
+*** TODO welcome / create room
+**** DONE basic welcome page
+**** DONE "create room" flow
+    user provides a room name, gets a room id and invite key
+**** DONE show links to join known rooms
+**** TODO join room
+  this instructs you to ask for an invite & click the link or paste it into a text box
+** QA
+*** DONE websocket connections close when you leave a room
+*** DONE rooms with hyphens don't break
+*** DONE navigating to a room focuses the chat input
+*** DONE click outside "invite player" closes it
+*** DONE hide "invite player" on welcome view
+*** DONE can't create a room with an name Mint considers "blank"
+*** DONE accepting your own invite doesn't generate a redundant room key
+*** TODO rooms with URL-incompatible characters (eg /) don't break
+*** TODO the index of the character you're playing (per room) is persisted
+*** TODO Seth's "1d2+1000000000" (& larger) does not corrupt server
+*** NEXT Server can induce clients to flush data & reload to recover from corrupt state
